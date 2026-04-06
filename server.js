@@ -1,12 +1,13 @@
 const express = require("express");
 require("dotenv").config();
 const connectDB = require("./config/connectDB"); ///import de la fonction de connexion à la BD
-// const cors = require("cors");
+const cors = require("cors");
 
 // --------------------------------------------------------------------------
 const app = express();
 // middleware
 // CORS commenté : on utilise le proxy Vite pour les requêtes du frontend
+app.use(cors())
 app.use(express.json()); // nécessaire pour parser les requêtes POST
 //connexion à la base de données
 connectDB(); //l'appel
